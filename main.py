@@ -24,7 +24,8 @@ def main():
     with open(OUT_PATH, "wb") as f:
         f.write(data)
     os.chmod(OUT_PATH, 0o644)
-    assert open(OUT_PATH, "rb").read() == data, "written bytes must match"
+    with open(OUT_PATH, "rb") as f:
+        assert f.read() == data, "written bytes must match"
 
 
 if __name__ == "__main__":
