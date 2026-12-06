@@ -5,7 +5,7 @@ TEXT = "Good news: the delete was fully reversible. Bad news: the undo button wa
 
 def main():
     os.makedirs("/output", exist_ok=True)
-    path = "/output/entry.txt"
+    path = os.path.join("/output", "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(TEXT + "\n")
     os.chmod(path, 0o644)
